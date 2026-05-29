@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TradeWithUs Admin V2</title>
+    <style>
+body{background:#0a0a0a;color:#fff;font-family:Arial;margin:0}
+.header{padding:20px;text-align:center;background:#111}
+.logo{font-size:42px;font-weight:bold}
+.logo .x{color:white}
+.logo .t{color:#009dff}
+.card{background:#161616;margin:15px;padding:20px;border-radius:15px}
+input,textarea{width:100%;padding:12px;margin-top:8px;border:none;border-radius:10px;background:#222;color:#fff}
+button{width:100%;padding:14px;margin-top:10px;border:none;border-radius:10px;color:white;cursor:pointer}
+.blue{background:#009dff}
+.green{background:#16a34a}
+img{max-width:140px;border-radius:12px;margin-top:10px;display:none}
+.history{background:#222;padding:10px;border-radius:10px;min-height:80px}
+.back-btn{background:#666;width:auto;padding:10px 20px;margin:10px}
+    </style>
+</head>
+<body>
+<div class="header">
+<div class="logo"><span class="x">x</span><span class="t">T</span></div>
+<h2>TradeWithUs Admin Center</h2>
+<button class="back-btn" onclick="window.location.href='index.html'">← Back to Website</button>
+</div>
+
+<div class="card">
+<h3>Create Bot</h3>
+<input id="botName" value="Minions Pro EA v2.0">
+<input type="file" id="logoUpload" accept="image/*">
+<img id="preview">
+</div>
+
+<div class="card">
+<h3>Generate License</h3>
+<button class="blue" onclick="generateLicense()">Generate License</button>
+<p id="license">No license generated</p>
+</div>
+
+<div class="card">
+<h3>Send Signal</h3>
+<textarea id="signal" rows="5" placeholder="BUY GOLD NOW&#10;SL: 3320&#10;TP: 3360"></textarea>
+<button class="green" onclick="sendSignal()">Send Signal</button>
+</div>
+
+<div class="card">
+<h3>Signal History</h3>
+<div id="history" class="history"></div>
+</div>
+
+<script>
+logoUpload.onchange=function(e){
+ let file=e.target.files[0];
+ if(file){
+  let r=new FileReader();
+  r.onload=function(ev){
+   preview.src=ev.target.result;
+   preview.style.display='block';
+  };
+  r.readAsDataURL(file);
+ }
+};
+
+function generateLicense(){
+ let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+ let key="TWU-";
+ for(let i=0;i<16;i++){
+   key+=chars[Math.floor(Math.random()*chars.length)];
+   if((i+1)%4===0 && i!==15) key+='-';
+ }
+ license.innerText=key;
+}
+
+function sendSignal(){
+ let msg=document.getElementById('signal').value;
+ if(!msg) return;
+ let div=document.getElementById('history');
+ div.innerHTML="<p>"+msg.replace(/\n/g,"<br>")+"</p><hr>"+div.innerHTML;
+ alert("Signal sent (demo)");
+}
+</script>
+</body>
+</html>
